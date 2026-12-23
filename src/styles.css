@@ -188,11 +188,10 @@ button.person:disabled { border-color: transparent; background: none; color: var
 .candidate:has(:focus-visible) { outline: 3px solid var(--paper); outline-offset: 2px; }
 
 /* ------------------------------------------------------------------ เฉลย */
-.suspense, .unmask { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
-.suspense p, .unmask p { color: var(--mist); max-width: 18em; }
-.suspense h1, .unmask h1 { font-size: 34px; }
+.suspense { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.suspense p { color: var(--mist); max-width: 18em; }
+.suspense h1 { font-size: 34px; }
 .count { font-size: 72px; line-height: 1.2; color: var(--bulb); }
-.unmask .avatar { margin-bottom: 8px; box-shadow: 0 0 0 6px var(--night), 0 0 0 10px var(--bulb); }
 @keyframes pop { from { transform: scale(.6); } to { transform: none; } }
 .verdict { align-items: center; text-align: center; padding-top: 12px; }
 .verdict h1 { font-size: 40px; color: var(--bulb); }
@@ -200,6 +199,7 @@ button.person:disabled { border-color: transparent; background: none; color: var
 .verdict dl { display: grid; grid-template-columns: 1fr 1fr; width: 100%; background: var(--paper); color: var(--night); border-radius: 10px; margin-top: 8px; }
 .verdict dl div { padding: 14px 8px 12px; display: flex; flex-direction: column; align-items: center; } .verdict dt { margin-top: 6px; } .verdict dl div + div { border-left: 2px dashed #B8A67C; }
 .verdict dt { font-size: 15px; font-weight: 700; color: #5F565E; } .verdict dd { font: 800 20px/1.5 var(--font); }
+.verdict .guess { margin-top: 4px; color: var(--mist); } .verdict .guess.is-right { color: var(--paper); font-weight: 700; } .guess .num { color: var(--bulb); font-size: 20px; }
 .gain, .score { font-weight: 700; font-size: 20px; } .gain { color: var(--bulb); min-width: 28px; text-align: right; }
 .votes li { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--booth-2); }
 .votes li:last-child { border: 0; } .votes .to { color: var(--mist); font-size: 15px; } .votes li > :last-child { text-align: right; }
@@ -279,7 +279,7 @@ button.person:active:not(:disabled) .avatar { transform: rotate(-10deg); }
 .caught { animation: stamp-in .4s cubic-bezier(.2, 1.5, .4, 1); }
 .mask.is-falling { animation: fall .9s .55s cubic-bezier(.5, 0, .9, .6) forwards; }
 @keyframes fall { 15% { transform: translateY(-14px) rotate(-8deg); opacity: 1; } 100% { transform: translate(46px, 230px) rotate(70deg); opacity: 0; } }
-.unmask h1, .verdict h1 { animation: stamp-in .4s .12s cubic-bezier(.2, 1.5, .4, 1) backwards; }
+.verdict h1 { animation: stamp-in .4s .12s cubic-bezier(.2, 1.5, .4, 1) backwards; }
 .verdict.is-spy .avatar { animation: hop .6s .5s 3; } .verdict.is-spy .mask { animation: hop .6s .5s 3; }
 .verdict.is-villagers .avatar { animation: wiggle .5s .5s 2; }
 .verdict dl { animation: flip .4s .3s backwards; }

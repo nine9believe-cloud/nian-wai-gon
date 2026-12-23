@@ -78,7 +78,7 @@ function audit(r: R, spy: P, place: string) {
     else ok(!own || own.spy === false, 'บทเพี้ยน');
     const votes = s.vote ? Object.keys(s.vote).sort().join() : 'attempt,candidates,mine,voted';
     ok(votes === 'attempt,candidates,mine,voted', 'ข้อมูลโหวตเกิน: ' + votes);
-    ok(!s.result && !/accused|winner|reason/.test(j), `ผลหลุดใน ${e.phase}`);
+    ok(!s.result && (e.phase === 'last_guess' || !/accused|winner|reason/.test(j)), `ผลหลุดใน ${e.phase}`);
   }
   for (const p of r.ps) ok(!p.errors.length, `${p.name} JS error: ${p.errors[0]}`);
   return n;
@@ -129,9 +129,9 @@ const cases: Record<string, () => Promise<void>> = {
     for (const p of r.ps) await see(p, 'หมดเวลาเนียนแล้ว!'); ok((await v.page.evaluate(() => (window as any).__v)).some((x: any) => Array.isArray(x)), 'ไม่สั่น');
     await shot(vill[0], '22-vote'); for (const p of vill.slice(0, 8)) await vote(p, spy); await shot(vill[0], '23-voted'); await vote(vill[8], spy); await vote(spy, vill[0]);
     await vill[0].page.locator('.count').waitFor(); await shot(vill[0], '24-suspense');
-    await see(vill[0], `${spy.name} คือสายลับ!`); await see(spy, 'โดนจับได้แล้ว'); await shot(vill[0], '25-unmask'); 
+    await see(vill[0], `รอ ${spy.name} ทายสถานที่`); await see(vill[0], 'ชาวบ้านชนะ'); await see(vill[0], 'ยังไม่เฉลย'); ok(!(await vill[0].page.locator('body').innerText()).includes(pl), 'หน้ารอทายเฉลยสถานที่'); await see(spy, 'โดนจับได้แล้ว'); await sleep(1500); await shot(vill[0], '25-unmask');
     const wrong = PLACES.find((x) => x !== pl)!; await spy.page.getByRole('radio', { name: wrong, exact: true }).click(); await shot(spy, '26-last-guess'); await btn(spy, `ทาย “${wrong}”`).click();
-    for (const p of r.ps) await see(p, 'ชาวบ้านชนะ'); await shot(r.h, '27-result-top'); await r.h.page.locator('.screen-body').evaluate((e) => e.scrollTo(0, 99999)); await shot(r.h, '28-result-bottom');
+    for (const p of r.ps) await see(p, 'ใครเป็นใคร'); await see(r.h, `สายลับทาย “${wrong}” ผิด`); await sleep(1200); await shot(r.h, '27-result-top'); await r.h.page.locator('.screen-body').evaluate((e) => e.scrollTo(0, 99999)); await shot(r.h, '28-result-bottom');
     console.log('   ตรวจ', audit(r, spy, pl), 'response');
     for (const p of r.ps) { const m = await marks(p); for (const n of ['deal', 'pop', 'start', 'pass', 'pause', 'resume', 'call', 'bell', 'stamp', 'drumroll', 'reveal', 'villagers']) if (!(p === B && n === 'pass')) ok(m.includes('sfx:' + n), `${p.name} ไม่มีเสียง ${n}`); }
     const hm = await marks(r.h); for (const n of ['fair', 'sneak', 'hurry', 'tense']) ok(hm.includes('tune:' + n), 'เพลงไม่เปลี่ยนเป็น ' + n); ok(hm.filter((x) => x === 'sfx:join').length >= 5, 'ไม่มีเสียงเพื่อนเข้าห้อง');
@@ -142,17 +142,18 @@ const cases: Record<string, () => Promise<void>> = {
   async 'โหวตถูก > สายลับทายถูก (3 คน)'() {
     const r = await open(3); const { spy, vill } = await start(r); const pl = place(vill); await memorize(r); await callVote(r);
     for (const p of vill) await vote(p, spy); await vote(spy, vill[0]); await see(spy, 'โดนจับได้แล้ว');
-    await spy.page.getByRole('radio', { name: pl, exact: true }).click(); await btn(spy, `ทาย “${pl}”`).click(); for (const p of r.ps) await see(p, 'สายลับชนะ'); await see(r.h, /พลิกชนะ/);
-    audit(r, spy, pl); await btn(r.h, 'กลับล็อบบี้').click(); await see(vill[0], 'รหัสห้อง'); await see(vill[0], /2 คะแนน/); await close(r);
+    await spy.page.getByRole('radio', { name: pl, exact: true }).click(); await btn(spy, `ทาย “${pl}”`).click(); for (const p of r.ps) await see(p, 'ใครเป็นใคร'); await see(r.h, 'ชาวบ้านชนะ'); await see(r.h, /สายลับทายสถานที่ถูก/); await sleep(1200); await shot(r.h, '29b-right');
+    audit(r, spy, pl); await btn(r.h, 'กลับล็อบบี้').click(); await see(vill[0], 'รหัสห้อง'); await see(vill[0], /2 คะแนน/); await see(vill[0], /1 คะแนน/); await close(r);
   },
   async 'โหวตผิดคน (3 คน)'() {
     const r = await open(3); const { spy, vill } = await start(r); const pl = place(vill); await memorize(r); await callVote(r);
-    await vote(vill[0], vill[1]); await vote(spy, vill[1]); await vote(vill[1], spy); for (const p of r.ps) await see(p, 'สายลับชนะ'); await see(r.h, /ต่างหากที่เนียนอยู่/); audit(r, spy, pl); await close(r);
+    await vote(vill[0], vill[1]); await vote(spy, vill[1]); await vote(vill[1], spy); for (const p of vill) await see(p, 'สายลับชนะ'); await see(vill[0], /ต่างหากที่เนียนอยู่/); await see(spy, 'รอดแล้ว คุณชนะ!'); ok(!(await vill[0].page.locator('body').innerText()).includes(pl), 'หน้ารอทายเฉลยสถานที่'); await sleep(1500); await shot(vill[0], '31b-spywin-wait'); await shot(spy, '31c-spy-bonus');
+    await spy.page.getByRole('radio', { name: pl, exact: true }).click(); await btn(spy, `ทาย “${pl}”`).click(); for (const p of r.ps) await see(p, 'ใครเป็นใคร'); await see(r.h, 'สายลับชนะ'); await see(r.h, '+3'); await sleep(1200); await shot(r.h, '31d-spy-plus3'); audit(r, spy, pl); await close(r);
   },
   async 'เสมอสองครั้ง (4 คน)'() {
     const r = await open(4); const { spy, vill: [a, b, c] } = await start(r); const pl = a.hand.place; await memorize(r); await callVote(r);
     await vote(a, b); await vote(b, a); await vote(c, a); await vote(spy, b); for (const p of r.ps) await see(p, 'คะแนนเสมอ โหวตใหม่'); ok(await c.page.locator('.candidate').count() === 2, 'รอบสองต้องเหลือ 2 คน'); await shot(c, '30-revote');
-    await vote(a, b); await vote(b, a); await vote(c, a); await vote(spy, b); await see(r.h, /เสมอสองครั้ง/); await r.h.page.locator('.screen-body').evaluate((e) => e.scrollTo(0, 600)); await shot(r.h, '31-result-votes'); audit(r, spy, pl); await close(r);
+    await vote(a, b); await vote(b, a); await vote(c, a); await vote(spy, b); await see(a, /เสมอสองครั้ง/); await see(spy, 'รอดแล้ว คุณชนะ!'); await jump(r, 1); await see(r.h, 'สายลับไม่ได้ทายสถานที่'); await r.h.page.locator('.screen-body').evaluate((e) => e.scrollTo(0, 600)); await shot(r.h, '31-result-votes'); audit(r, spy, pl); await close(r);
   },
   async 'สายลับทายกลางเกม ถูก / ผิด'() {
     for (const right of [true, false]) {

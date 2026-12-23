@@ -32,7 +32,7 @@ const q = (asker: string, calls: string[] = [], blocked: string | null = null) =
 const roles = ['คนขายสายไหม', 'คนปาโป่งแพ้รัว', 'หมอดู', null, 'นักร้องบนเวที', 'มัคนายก'];
 const result = (over: Partial<NonNullable<GameState['result']>>) => ({
   result: {
-    winner: 'spy' as const, reason: 'last_guess_right', spy_id: 'p3', accused_id: 'p3', place: 'งานวัด', guess: 'งานวัด', gains: { p3: 2 },
+    winner: 'spy' as const, reason: 'caught', spy_id: 'p3', accused_id: 'p3', place: 'งานวัด', guess: 'งานวัด', gains: { p3: 3 },
     hands: [3, 0, 1, 2, 4, 5].map((i) => ({ id: `p${i}`, name: NAMES[i], avatar: PICS[i], spy: i === 3, role: roles[i] })),
     votes: [[0, 3], [1, 3], [2, 0], [3, 0], [4, 3], [5, 3]].map(([a, b]) => ({ attempt: 1, from: `p${a}`, to: `p${b}` })), ...over,
   },
@@ -65,10 +65,12 @@ const ITEMS: Item[] = [
   { title: 'โหวตแล้ว รอเพื่อน', s: make('vote', 20, { vote: { attempt: 1, candidates: null, voted: ['p0', 'p1', 'p2', 'p5'], mine: 'p3' } }, { cause: 'call' }) },
   { title: 'เสมอ โหวตใหม่', s: make('revote', 44, { vote: { attempt: 2, candidates: ['p0', 'p3'], voted: [], mine: null } }) },
   { title: 'ลุ้น 3 วินาที', s: make('suspense', 2, {}, { cause: 'votes' }) },
-  { title: 'เปิดตัวสายลับ', s: make('last_guess', 26, { spy_id: 'p3' }) },
-  { title: 'สายลับทายครั้งสุดท้าย', s: make('last_guess', 26, { ...spy, me: { id: 'p3', playing: true }, spy_id: 'p3' }) },
-  { title: 'สรุปผล สายลับชนะ', s: make('result', null, { ...host, ...result({}), players: people(6, (i) => ({ score: i === 3 ? 4 : i % 3 })) }) },
-  { title: 'สรุปผล ชาวบ้านชนะ', s: make('result', null, { ...result({ winner: 'villagers', reason: 'last_guess_wrong', guess: 'ตลาดน้ำ', gains: { p0: 2, p1: 2, p2: 1, p4: 2, p5: 2 } }) }), scroll: 560 },
+  { title: 'ชาวบ้านชนะ รอสายลับทาย', s: make('last_guess', 26, { spy_id: 'p3', outcome: { winner: 'villagers', reason: 'caught', accused_id: 'p3' } }) },
+  { title: 'สายลับชนะ รอสายลับทาย', s: make('last_guess', 26, { spy_id: 'p3', outcome: { winner: 'spy', reason: 'wrong_person', accused_id: 'p0' } }) },
+  { title: 'สายลับโดนจับ ทายเก็บคะแนน', s: make('last_guess', 26, { ...spy, me: { id: 'p3', playing: true }, spy_id: 'p3', outcome: { winner: 'villagers', reason: 'caught', accused_id: 'p3' } }) },
+  { title: 'สายลับรอด ทายเก็บคะแนน', s: make('last_guess', 26, { ...spy, me: { id: 'p3', playing: true }, spy_id: 'p3', outcome: { winner: 'spy', reason: 'wrong_person', accused_id: 'p0' } }) },
+  { title: 'สรุปผล สายลับชนะ และทายถูก', s: make('result', null, { ...host, ...result({ reason: 'wrong_person', accused_id: 'p0' }), players: people(6, (i) => ({ score: i === 3 ? 4 : i % 3 })) }) },
+  { title: 'สรุปผล ชาวบ้านชนะ', s: make('result', null, { ...result({ winner: 'villagers', reason: 'caught', guess: 'ตลาดน้ำ', gains: { p0: 2, p1: 2, p2: 1, p4: 2, p5: 2 } }) }) },
   { title: 'เข้ามาระหว่างรอบ', s: make('question', 236, { me: { id: 'p5', playing: false }, hand: undefined, ...q('p1'), players: people(6, (i) => ({ playing: i !== 5 })) }) },
 ];
 
@@ -103,7 +105,7 @@ const TUNE_LIST: [TuneName, string][] = [['fair', 'ล็อบบี้แล�
 const SFX_LIST: [SfxName, string][] = [
   ['tap', 'กดปุ่ม'], ['join', 'เพื่อนเข้าห้อง'], ['leave', 'เพื่อนออก'], ['ready', 'พร้อม'], ['deal', 'แจกการ์ด'], ['pop', 'จำได้แล้ว'], ['start', 'เริ่มถามตอบ'],
   ['myturn', 'ถึงตาคุณ'], ['pass', 'ส่งตา'], ['call', 'เรียกโหวต'], ['pause', 'หยุดเวลา'], ['resume', 'เล่นต่อ'], ['tick', 'นับถอยหลัง'], ['bell', 'หมดเวลา'],
-  ['stamp', 'มีคนโหวต'], ['tie', 'คะแนนเสมอ'], ['drumroll', 'รัวกลองลุ้น'], ['reveal', 'เปิดตัวสายลับ'], ['villagers', 'ชาวบ้านชนะ'], ['spywin', 'สายลับชนะ'], ['score', 'คะแนนขึ้น'], ['error', 'กดไม่ได้'],
+  ['stamp', 'มีคนโหวต'], ['tie', 'คะแนนเสมอ'], ['drumroll', 'รัวกลองลุ้น'], ['reveal', 'เฉลยสถานที่'], ['villagers', 'ชาวบ้านชนะ'], ['spywin', 'สายลับชนะ'], ['score', 'คะแนนขึ้น'], ['error', 'กดไม่ได้'],
 ];
 function SoundBoard() {
   const [now, setNow] = useState<TuneName | null>(null);

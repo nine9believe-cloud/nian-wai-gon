@@ -56,39 +56,52 @@ for (const n of [3, 8, 10]) {
     await all(r); expect(await phase(r)).toBe('suspense');
     for (const p of vill) { expect(p.s.spy_id).toBeUndefined(); expect(p.s.result).toBeUndefined(); }
     await expire(r); expect(await phase(r)).toBe('last_guess');
-    expect(vill[0].s.spy_id).toBe(spy.id);
+    expect(vill[0].s.spy_id).toBe(spy.id); expect(vill[0].s.outcome).toEqual({ winner: 'villagers', reason: 'caught', accused_id: spy.id });
     expect(JSON.stringify(spy.s)).not.toContain(vill[0].s.hand.place);
     expect((await rpc(vill[0].uid, 'guess_place', { p_place: 1 })).error).toBe('not_spy');
     const wrong = (await placeId(r)) % 16 + 1;
     expect((await rpc(spy.uid, 'guess_place', { p_place: wrong })).ok).toBe(true);
     await expire(r); expect(await phase(r)).toBe('result');
-    expect(r.host.s.result).toMatchObject({ winner: 'villagers', reason: 'last_guess_wrong', spy_id: spy.id });
+    expect(r.host.s.result).toMatchObject({ winner: 'villagers', reason: 'caught', spy_id: spy.id });
     expect(score(r, spy)).toBe(0);
     for (const p of vill) expect(score(r, p)).toBe(2);
     expect(r.host.s.result.votes.length).toBe(n);
   });
 }
 
-test('โหวตถูก > สายลับทายถูก > สายลับชนะได้ 2', async () => {
+test('โหวตถูก > สายลับทายถูก > ชาวบ้านยังชนะ สายลับได้ 1', async () => {
   const r = await room(4); const { spy, vill } = await toVote(r);
   for (const p of vill) await vote(p, spy); await vote(spy, vill[0]);
   await expire(r);
-  await rpc(spy.uid, 'guess_place', { p_place: await placeId(r) }); await expire(r);
-  expect(r.host.s.result).toMatchObject({ winner: 'spy', reason: 'last_guess_right' });
-  expect(score(r, spy)).toBe(2); expect(score(r, vill[0])).toBe(0);
+  await rpc(spy.uid, 'guess_place', { p_place: await placeId(r) }); await all(r); expect(r.host.s.room.cause).toBe('last_guess'); expect(r.host.s.result).toBeUndefined();
+  expect((await rpc(spy.uid, 'guess_place', { p_place: 1 })).error).toBe('wrong_phase');
+  await expire(r);
+  expect(r.host.s.result).toMatchObject({ winner: 'villagers', reason: 'caught' }); expect(r.host.s.result.guess).toBe(r.host.s.result.place);
+  expect(score(r, spy)).toBe(1); for (const p of vill) expect(score(r, p)).toBe(2);
 });
 test('โหวตถูก > สายลับไม่ทายใน 30 วิ > ชาวบ้านชนะ', async () => {
   const r = await room(3); const { spy, vill } = await toVote(r);
   for (const p of vill) await vote(p, spy); await vote(spy, vill[0]);
   await expire(r); expect(await phase(r)).toBe('last_guess'); await expire(r);
-  expect(r.host.s.result).toMatchObject({ winner: 'villagers', reason: 'last_guess_timeout' });
+  expect(r.host.s.result).toMatchObject({ winner: 'villagers', reason: 'caught', guess: null }); expect(score(r, spy)).toBe(0);
 });
-test('โหวตผิดคน > สายลับชนะ', async () => {
-  const r = await room(4); const { spy, vill } = await toVote(r);
+for (const g of ['ถูก', 'ผิด', 'ไม่ทาย', 'ออกจากห้อง']) test(`โหวตผิดคน > สายลับชนะ ยังไม่เฉลยสถานที่ > ทาย: ${g}`, async () => {
+  const r = await room(4); const { spy, vill } = await toVote(r); const place = vill[0].s.hand.place; const pid = await placeId(r);
   for (const p of [spy, vill[1], vill[2]]) await vote(p, vill[0]); await vote(vill[0], spy);
+  await expire(r); expect(await phase(r)).toBe('last_guess');
+  expect(spy.s.outcome).toEqual({ winner: 'spy', reason: 'wrong_person', accused_id: vill[0].id });
+  expect(JSON.stringify(spy.s)).not.toContain(place); expect(spy.s.result).toBeUndefined(); expect(vill[0].s.result).toBeUndefined();
+  if (g === 'ออกจากห้อง') { await rpc(spy.uid, 'leave_room'); await state(vill[0]); expect(vill[0].s.result).toMatchObject({ winner: 'spy', guess: null }); expect(vill[0].s.result.gains).toEqual({ [spy.id]: 2 }); return; }
+  if (g !== 'ไม่ทาย') await rpc(spy.uid, 'guess_place', { p_place: g === 'ถูก' ? pid : pid % 16 + 1 });
   await expire(r);
-  expect(r.host.s.result).toMatchObject({ winner: 'spy', reason: 'wrong_person', accused_id: vill[0].id });
-  expect(score(r, spy)).toBe(2); expect(score(r, vill[0])).toBe(0);
+  expect(r.host.s.result).toMatchObject({ winner: 'spy', reason: 'wrong_person', accused_id: vill[0].id, place });
+  expect(score(r, spy)).toBe(g === 'ถูก' ? 3 : 2); expect(score(r, vill[0])).toBe(0);
+});
+test('สายลับออกตอนกำลังลุ้นผลโหวต > ข้ามช่วงทาย ไม่ต้องรอ 30 วิ', async () => {
+  const r = await room(4); const { spy, vill } = await toVote(r);
+  for (const p of vill) await vote(p, spy); await vote(spy, vill[0]); expect(await phase(r)).toBe('suspense');
+  await rpc(spy.uid, 'leave_room'); await sql.unsafe(`update public.rooms set deadline = clock_timestamp() where id='${r.rid}'`); await state(vill[0]);
+  expect(vill[0].s.result).toMatchObject({ winner: 'villagers', reason: 'caught' });
 });
 test('เสมอสองครั้ง > สายลับชนะ และรอบสองโหวตได้เฉพาะคนที่เสมอ', async () => {
   const r = await room(4); const { spy, vill: [a, b, c] } = await toVote(r);
@@ -99,7 +112,7 @@ test('เสมอสองครั้ง > สายลับชนะ แล�
   expect((await vote(c, spy, 2)).error).toBe('bad_input');
   expect((await vote(c, a, 1)).error).toBe('wrong_phase');
   await vote(a, b, 2); await vote(b, a, 2); await vote(c, a, 2); await vote(spy, b, 2);
-  await expire(r);
+  await expire(r); expect(await phase(r)).toBe('last_guess'); await expire(r);
   expect(r.host.s.result).toMatchObject({ winner: 'spy', reason: 'tie_twice' });
 });
 test('เสมอครั้งแรก แล้วรอบสองจับได้ > โบนัสนับจากรอบตัดสิน', async () => {
@@ -111,7 +124,7 @@ test('เสมอครั้งแรก แล้วรอบสองจั�
   expect(score(r, a)).toBe(2); expect(score(r, c)).toBe(2);
 });
 test('ไม่มีใครโหวต > สายลับชนะ', async () => {
-  const r = await room(3); await toVote(r); await expire(r); expect(await phase(r)).toBe('suspense'); await expire(r);
+  const r = await room(3); await toVote(r); await expire(r); expect(await phase(r)).toBe('suspense'); await expire(r); expect(await phase(r)).toBe('last_guess'); await expire(r);
   expect(r.host.s.result).toMatchObject({ winner: 'spy', reason: 'no_votes' });
 });
 test('สายลับขอทายช่วงถามตอบ: ถูกชนะ / ผิดแพ้ / คนอื่นกดไม่ได้', async () => {
@@ -280,7 +293,8 @@ test('เข้ามาระหว่างรอบ: รอรอบถัด
   expect(JSON.stringify(s)).not.toContain(vill[0].s.hand.place);
   await expire(r);
   expect((await rpc(u, 'cast_vote', { p_target: vill[0].id, p_attempt: 1 })).error).toBe('bad_input');
-  await expire(r); await expire(r); expect(await phase(r)).toBe('result');
+  await expire(r); await expire(r); await state(r.host); const lg = (await rpc(u, 'sync')).state; expect(lg.room.phase).toBe('last_guess'); expect(JSON.stringify(lg)).not.toContain(vill[0].s.hand.place);
+  await expire(r); expect(await phase(r)).toBe('result');
   expect((await rpc(r.host.uid, 'start_game')).ok).toBe(true);
   expect((await rpc(u, 'sync')).state.me.playing).toBe(true);
 });
@@ -291,7 +305,7 @@ test('เล่นอีกรอบ คะแนนสะสม สถานท
     if (i) { await rpc(r.host.uid, 'start_game'); await rpc(r.host.uid, 'start_game'); }
     else await start(r);
     const pid = await placeId(r); expect(pid).not.toBe(prev); expect(pid).toBeLessThanOrEqual(6); prev = pid;
-    await expire(r); await expire(r); await expire(r); await expire(r); expect(await phase(r)).toBe('result');
+    for (let k = 0; k < 5; k++) await expire(r); expect(await phase(r)).toBe('result');
   }
   expect(r.host.s.players.reduce((n: number, p: any) => n + p.score, 0)).toBe(10); expect(r.host.s.room.round_no).toBe(5);
   await rpc(r.host.uid, 'back_to_lobby'); await all(r); expect(r.host.s.room.phase).toBe('lobby');
@@ -332,10 +346,12 @@ test('ทุกช่วงก่อนเฉลย: ข้อมูลที่
         const x = structuredClone(p.s); expect(x.hand.spy).toBe(false); delete x.hand; const j = JSON.stringify(x);
         for (const v of vill) expect(j).not.toContain(v.s.hand.role);
         expect(j).not.toContain('"spy":'); if (ph !== 'last_guess') expect(j).not.toContain('spy_id');
-        expect(j).not.toMatch(/accused|winner|reason|target/);
+        if (ph !== 'last_guess') expect(j).not.toMatch(/accused|winner|reason/); expect(j).not.toMatch(/target|"guess|"place"/);
       }
     };
     await audit(); await expire(r); await audit(); await expire(r); await audit();
-    for (const p of vill) await vote(p, spy); await audit(); await vote(spy, vill[0]); await audit(); await expire(r); await audit();
+    const at = i % 2 ? spy : vill[1];                  // สลับกันระหว่างจับถูกตัวกับจับผิดคน
+    for (const p of vill) await vote(p, p === at ? spy : at); await audit(); await vote(spy, vill[1]); await audit(); await expire(r); await audit(); expect(await phase(r)).toBe('last_guess');
+    await rpc(spy.uid, 'guess_place', { p_place: 1 }); await audit();
   }
 }, 60000);

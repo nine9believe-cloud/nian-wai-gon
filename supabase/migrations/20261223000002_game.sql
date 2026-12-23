@@ -159,8 +159,10 @@ begin
                where room_id = r.id and attempt = att and voter_id = me.id)));
 
   elsif r.phase = 'last_guess' then
-    -- ถึงตรงนี้ตัวสายลับเปิดเผยแล้ว แต่สถานที่ยัง
-    out := out || jsonb_build_object('spy_id', (select spy_id from private.rounds where room_id = r.id));
+    -- ผลโหวตตัดสินแล้ว บอกได้ว่าใครชนะและใครเป็นสายลับ แต่สถานที่ยังเป็นความลับ
+    select * into s from private.rounds where room_id = r.id;
+    out := out || jsonb_build_object('spy_id', s.spy_id, 'outcome', jsonb_build_object(
+      'winner', s.winner, 'reason', s.reason, 'accused_id', s.accused_id));
 
   elsif r.phase = 'result' then
     select * into s from private.rounds where room_id = r.id;
@@ -294,6 +296,10 @@ begin
     from public.round_hands h where h.room_id = p_room and h.active and not h.is_spy;
   end if;
   g := coalesce(g, '{}');
+  -- ทายสถานที่ถูกหลังรู้ผลโหวต ได้เพิ่ม 1 ไม่ว่าฝ่ายไหนชนะ (ทายกลางเกมนับเป็นผลแพ้ชนะไปแล้ว)
+  if s.guess_id = s.place_id and s.reason not like 'guess_%' then
+    g := g || jsonb_build_object(s.spy_id::text, coalesce((g->>(s.spy_id::text))::int, 0) + 1);
+  end if;
   update private.rounds set gains = g where room_id = p_room;
   update public.room_players p set score = score + (g->>(p.id::text))::int
   where p.room_id = p_room and g ? p.id::text;
@@ -326,7 +332,7 @@ begin
     select spy_id into spy from private.rounds where room_id = p_room;
     update private.rounds set accused_id = top[1] where room_id = p_room;
     if top[1] = spy then
-      perform private.settle(p_room, null, 'caught', 'votes');
+      perform private.settle(p_room, 'villagers', 'caught', 'votes');
     else
       perform private.settle(p_room, 'spy', 'wrong_person', 'votes');
     end if;
@@ -434,7 +440,9 @@ begin
 
     elsif r.phase = 'suspense' then
       if t >= r.deadline then
-        if (select winner from private.rounds where room_id = p_room) is null then
+        -- รู้ผลโหวตแล้ว: สายลับได้ทายสถานที่ก่อนเฉลยเสมอ ยกเว้นทายไปแล้วหรือออกจากห้องไปแล้ว
+        if r.phase_cause = 'votes' and exists (
+          select 1 from public.round_hands where room_id = p_room and is_spy and active) then
           perform private.set_phase(p_room, 'last_guess', null, 30);
         else
           perform private.finish(p_room);
@@ -444,7 +452,6 @@ begin
 
     elsif r.phase = 'last_guess' then
       if t >= r.deadline then
-        update private.rounds set winner = 'villagers', reason = 'last_guess_timeout' where room_id = p_room;
         perform private.finish(p_room);
         continue;
       end if;
@@ -519,7 +526,6 @@ begin
     update public.round_hands set active = false, wants_vote = false
     where room_id = r.id and player_id = p_player;
     if r.phase = 'last_guess' and h.is_spy then
-      update private.rounds set winner = 'villagers', reason = 'spy_left' where room_id = r.id;
       perform private.finish(r.id);
     elsif r.phase in ('vote', 'revote') then
       -- คนที่โหวตให้คนที่ออกไปแล้ว ได้โหวตใหม่
@@ -871,10 +877,12 @@ begin
   if p_place is null or p_place <> all (r.place_ids) then return private.err('bad_input'); end if;
   hit := p_place = s.place_id;
   update private.rounds set guess_id = p_place where room_id = r.id;
-  perform private.settle(r.id,
-    case when hit then 'spy' else 'villagers' end,
-    case r.phase when 'question' then 'guess_' else 'last_guess_' end || case when hit then 'right' else 'wrong' end,
-    case r.phase when 'question' then 'guess' else 'last_guess' end);
+  if r.phase = 'question' then           -- ทายกลางเกม: แพ้ชนะตัดสินที่คำทาย
+    perform private.settle(r.id, case when hit then 'spy' else 'villagers' end,
+      case when hit then 'guess_right' else 'guess_wrong' end, 'guess');
+  else                                   -- ทายหลังรู้ผลโหวต: ผลแพ้ชนะไม่เปลี่ยน
+    perform private.set_phase(r.id, 'suspense', 'last_guess', 3);
+  end if;
   return private.ok(me.id);
 end $$;
 

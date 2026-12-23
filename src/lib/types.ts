@@ -12,11 +12,15 @@ export interface Player {
 
 export interface Hand { spy: boolean; place: string | null; role: string | null }
 
-export interface Result {
+/** ผลที่รู้หลังโหวต ก่อนเฉลยสถานที่ */
+export interface Outcome {
   winner: 'spy' | 'villagers';
   reason: string;
-  spy_id: string;
   accused_id: string | null;
+}
+
+export interface Result extends Outcome {
+  spy_id: string;
   place: string;
   guess: string | null;
   gains: Record<string, number>;
@@ -41,6 +45,7 @@ export interface GameState {
   question?: { asker: string; blocked: string | null; calls: string[]; need: number };
   vote?: { attempt: 1 | 2; candidates: string[] | null; voted: string[]; mine: string | null };
   spy_id?: string;
+  outcome?: Outcome;
   result?: Result;
 }
 

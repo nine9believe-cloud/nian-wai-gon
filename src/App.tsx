@@ -51,8 +51,9 @@ function useCues(s: GameState | null) {
           break;
         case 'revote': sfx('tie'); break;
         case 'suspense': sfx('drumroll'); break;
-        case 'last_guess': sfx('reveal'); vibrate([80, 60, 160]); break;
-        case 'result': sfx(s.result?.winner === 'spy' ? 'spywin' : 'villagers'); break;
+        case 'last_guess': sfx(s.outcome?.winner === 'spy' ? 'spywin' : 'villagers'); vibrate([80, 60, 160]); break;
+        case 'result':           // ถ้ารู้ผลแพ้ชนะไปตั้งแต่หลังโหวตแล้ว ช่วงนี้คือเฉลยสถานที่
+          sfx(old.room.cause === 'guess' ? (s.result?.winner === 'spy' ? 'spywin' : 'villagers') : 'reveal'); break;
       }
       return;
     }

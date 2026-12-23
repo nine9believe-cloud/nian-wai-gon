@@ -4,19 +4,24 @@ import { PlacePic, RolePic } from '../components/Pic';
 import { Button, RoomBar, Screen, useGame } from '../components/ui';
 import type { Result as R } from '../lib/types';
 
-function story(r: R, name: (id: string | null) => string) {
-  const spy = name(r.spy_id);
-  switch (r.reason) {
-    case 'wrong_person': return `ทุกคนชี้ไปที่ ${name(r.accused_id)} แต่ ${spy} ต่างหากที่เนียนอยู่`;
+/** เล่าว่าทำไมฝ่ายนี้ชนะ โดยไม่เอ่ยถึงสถานที่ (ใช้ก่อนเฉลยด้วย) */
+export function story(reason: string, spy: string, accused: string) {
+  switch (reason) {
+    case 'wrong_person': return `ทุกคนชี้ไปที่ ${accused} แต่ ${spy} ต่างหากที่เนียนอยู่`;
     case 'tie_twice': return `คะแนนเสมอสองครั้ง ${spy} เลยรอดตัวไป`;
     case 'no_votes': return `ไม่มีใครโหวตเลย ${spy} เลยรอดตัวไป`;
     case 'guess_right': return `${spy} ขอทายกลางเกม และทายถูกเป๊ะ`;
-    case 'guess_wrong': return `${spy} ขอทาย “${r.guess}” กลางเกม แต่ผิด`;
-    case 'last_guess_right': return `จับ ${spy} ได้แล้ว แต่ยังทายสถานที่ถูกจนพลิกชนะ`;
-    case 'last_guess_wrong': return `จับ ${spy} ได้ แถมทาย “${r.guess}” ก็ยังผิด`;
-    case 'last_guess_timeout': return `จับ ${spy} ได้ และทายสถานที่ไม่ทัน`;
-    default: return `จับ ${spy} ได้แล้ว แต่เจ้าตัวออกจากห้องไปก่อน`;
+    case 'guess_wrong': return `${spy} ขอทายกลางเกม แต่ทายผิด`;
+    default: return `โหวตจับ ${spy} ได้ถูกตัว`;
   }
+}
+
+/** ผลการทายสถานที่ของสายลับ */
+function guessLine(r: R) {
+  const right = r.guess === r.place;
+  if (r.reason.startsWith('guess_')) return right ? null : <>สายลับทาย “{r.guess}”</>;
+  if (!r.guess) return <>สายลับไม่ได้ทายสถานที่</>;
+  return right ? <>สายลับทายสถานที่ถูก <b className="num">+1</b></> : <>สายลับทาย “{r.guess}” ผิด ไม่ได้คะแนนเพิ่ม</>;
 }
 
 export function Result() {
@@ -25,6 +30,7 @@ export function Result() {
   const hand = (id: string | null) => r.hands.find((h) => h.id === id);
   const name = (id: string | null) => hand(id)?.name ?? '';
   const spy = hand(r.spy_id)!;
+  const line = guessLine(r);
   const online = s.players.filter((p) => p.online).length;
   const board = [...s.players].sort((a, b) => b.score - a.score);
   const attempts = [...new Set(r.votes.map((v) => v.attempt))];
@@ -43,8 +49,9 @@ export function Result() {
         <section className={`verdict is-${r.winner}`}>
           <div className="caught"><Avatar n={spy.avatar} size={112} />{r.winner === 'spy' && <Mask />}</div>
           <h1>{r.winner === 'spy' ? 'สายลับชนะ' : 'ชาวบ้านชนะ'}</h1>
-          <p>{story(r, name)}</p>
+          <p>{story(r.reason, spy.name, name(r.accused_id))}</p>
           <dl><div><RolePic place={null} role={null} size={64} /><dt>สายลับ</dt><dd>{spy.name}</dd></div><div><PlacePic name={r.place} size={64} /><dt>สถานที่</dt><dd>{r.place}</dd></div></dl>
+          {line && <p className={`guess${r.guess === r.place ? ' is-right' : ''}`}>{line}</p>}
         </section>
 
         <section>

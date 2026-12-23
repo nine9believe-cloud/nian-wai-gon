@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 240 240" role="img" aria-label="ไอติม เพนกวิน">
+<defs><clipPath id="pg-h"><ellipse cx="120" cy="132" rx="76" ry="66"></ellipse></clipPath><clipPath id="pg-c"><path d="M50 106C50 60 82 42 120 42s70 18 70 64Z"></path></clipPath></defs>
+<rect width="240" height="240" fill="#FFB27A"></rect>
+<path d="M44 240C44 206 78 186 120 186s76 20 76 54Z" fill="#263357"></path><ellipse cx="120" cy="244" rx="46" ry="42" fill="#FFFFFF"></ellipse>
+<ellipse cx="120" cy="132" rx="76" ry="66" fill="#35467A"></ellipse>
+<path clip-path="url(#pg-h)" fill="#263357" fill-rule="evenodd" d="M0 0H240V240H0ZM34 123a76 66 0 1 0 152 0a76 66 0 1 0-152 0Z"></path>
+<path d="M120 116C108 100 62 102 62 138C62 170 92 186 120 186S178 170 178 138C178 102 132 100 120 116Z" fill="#FFFFFF"></path>
+<ellipse cx="90" cy="136" rx="9" ry="11" fill="#2B2233"></ellipse><circle cx="93" cy="132" r="3.500" fill="#FFFFFF"></circle>
+<path d="M160 127l-17 9l17 8" fill="none" stroke="#2B2233" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+<ellipse cx="78" cy="156" rx="11" ry="7" fill="#FFB3C1"></ellipse><ellipse cx="162" cy="156" rx="11" ry="7" fill="#FFB3C1"></ellipse>
+<path d="M102 149Q120 134 138 149Q132 168 120 168T102 149Z" fill="#F28A1E"></path><path d="M104 150Q120 158 136 150" fill="none" stroke="#A8500A" stroke-width="4" stroke-linecap="round"></path>
+<path d="M50 106C50 60 82 42 120 42s70 18 70 64Z" fill="#1F9C96"></path>
+<g clip-path="url(#pg-c)"><path d="M52 84l17-14l17 14l17-14l17 14l17-14l17 14l17-14l17 14" fill="none" stroke="#FFE48F" stroke-width="7" stroke-linejoin="round"></path></g>
+<rect x="42" y="92" width="156" height="25" rx="12.500" fill="#12736F"></rect><path d="M64 99v11M86 99v11M108 99v11M132 99v11M154 99v11M176 99v11" stroke="#1F9C96" stroke-width="5" stroke-linecap="round"></path>
+<circle cx="120" cy="36" r="18" fill="#FFFFFF"></circle>
+</svg>

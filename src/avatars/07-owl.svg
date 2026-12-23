@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 240 240" role="img" aria-label="ฮูกกี้ นกฮูก">
+<defs><clipPath id="ow-h"><ellipse cx="120" cy="156" rx="82" ry="98"></ellipse></clipPath></defs>
+<rect width="240" height="240" fill="#8FDCC4"></rect>
+<ellipse cx="120" cy="156" rx="82" ry="98" fill="#8260B5"></ellipse>
+<g clip-path="url(#ow-h)"><path fill="#694A99" fill-rule="evenodd" d="M0 0H240V260H0ZM28 148a82 98 0 1 0 164 0a82 98 0 1 0-164 0Z"></path>
+<ellipse cx="120" cy="226" rx="50" ry="50" fill="#E6D8F7"></ellipse>
+<path d="M92 200q9 11 18 0q9 11 18 0q9 11 18 0M83 220q9 11 18 0q9 11 18 0q9 11 18 0q9 11 18 0" fill="none" stroke="#A78AD1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<path d="M50 112L46 48L104 70ZM190 112L194 48L136 70Z" fill="#8260B5" stroke="#8260B5" stroke-width="12" stroke-linejoin="round"></path>
+<circle cx="84" cy="122" r="38" fill="#C9B2EA"></circle><circle cx="156" cy="122" r="38" fill="#C9B2EA"></circle>
+<path d="M112 116q8-8 16 0" fill="none" stroke="#2B2233" stroke-width="6"></path>
+<circle cx="84" cy="122" r="28" fill="#FFFFFF" stroke="#2B2233" stroke-width="6"></circle><circle cx="156" cy="122" r="28" fill="#FFFFFF" stroke="#2B2233" stroke-width="6"></circle>
+<circle cx="88" cy="123" r="13" fill="#2B2233"></circle><circle cx="152" cy="123" r="13" fill="#2B2233"></circle>
+<circle cx="92" cy="118" r="4.500" fill="#FFFFFF"></circle><circle cx="156" cy="118" r="4.500" fill="#FFFFFF"></circle>
+<path d="M108 143Q120 134 132 143Q130 160 120 166Q110 160 108 143Z" fill="#FF9530"></path>
+</svg>

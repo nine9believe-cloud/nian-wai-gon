@@ -1,0 +1,195 @@
+# รายชื่อสถานที่ บท และไอคอน (แก้ที่นี่ที่เดียว แล้วรัน node tools/build-icons.mjs)
+# สถานที่ขึ้นต้นด้วย = ตามด้วยบท 10 บท   รูปแบบ: ชื่อ | ไอคอน
+# P: Phosphor   T: Tabler   L: Lucide   C: วาดเองใน build-icons.mjs
+
+= งานวัด | C:wat
+คนขายสายไหม | C:cottoncandy
+คนคุมชิงช้าสวรรค์ | L:FerrisWheel
+หมอดู | T:CrystalBall
+เด็กหลงกับแม่ | P:Baby
+นักร้องบนเวที | P:MicrophoneStage
+คนปาโป่งแพ้รัว | C:dartballoon
+มัคนายก | P:HandsPraying
+คนขายลูกชิ้นทอด | C:skewer
+คนต่อคิวบ้านผีสิง | P:Ghost
+คนยิงปืนจุกก๊อกเล็งนาน | P:Target
+
+= ตลาดนัดกลางคืน | C:nightmarket
+พ่อค้าหมึกย่างควันเข้าตา | C:squid
+แม่ค้าเสื้อมือสองลดแล้วลดอีก | P:TShirt
+คนวนหาที่จอดรอบที่ห้า | L:SquareParking
+คนบอกว่ามาดูเฉย ๆ แต่ถุงเต็มมือ | P:ShoppingBagOpen
+นักดนตรีเปิดหมวก | P:Guitar
+คนต่อราคาเก่งที่สุดในซอย | P:HandCoins
+พี่โบกรถเป่านกหวีดเพลิน | C:whistle
+คนขายไฟประดับ | P:Lightbulb
+คนชิมฟรีทุกร้าน | P:Cookie
+คนพาหมามาเดินเล่น | P:Dog
+
+= ร้านหมูกระทะ | C:mookata
+คนปิ้งให้ทุกคนแต่ไม่ได้กิน | C:tongs
+คนตักกุ้งพูนจาน | P:Shrimp
+พี่เติมถ่าน | P:Campfire
+เจ้าของสูตรน้ำจิ้ม | P:Pepper
+คนใส่เสื้อขาวมาผิดวัน | C:stainshirt
+คนกินไอติมก่อนหมู | P:IceCream
+เจ้าของร้านยืนลุ้นของเหลือ | T:BowlChopsticks
+คนเฝ้าไข่กระทะ | T:EggFried
+คนเติมน้ำซุปไม่หยุด | P:BowlSteam
+เจ้าของวันเกิดโต๊ะข้าง ๆ | P:Cake
+
+= ตลาดน้ำ | C:floatmarket
+แม่ค้าก๋วยเตี๋ยวเรือ | C:noodles
+คนพายเรือรับจ้าง | T:Kayak
+นักท่องเที่ยวหมวกปลิวลงน้ำ | C:strawhat
+คนแคะขนมครก | C:khanomkrok
+ช่างภาพยืนหมิ่นตลิ่ง | P:Camera
+คนให้อาหารปลา | P:Fish
+คนเมาเรือทั้งที่เรือยังจอด | T:MoodSick
+คนขายผลไม้เต็มลำเรือ | P:OrangeSlice
+ไกด์ถือธงนำขบวน | P:FlagPennant
+คนซื้อของฝากให้ทั้งซอย | P:Gift
+
+= กองถ่ายละคร | P:FilmSlate
+ผู้กำกับสั่งเทกที่ยี่สิบ | T:ChairDirector
+พระเอกลืมบท | P:FilmScript
+ตัวประกอบเดินผ่านฉาก | P:PersonSimpleWalk
+ช่างแต่งหน้าวิ่งซับเหงื่อ | C:makeup
+คนถือไมค์บูมจนแขนล้า | C:boom
+คนแจกข้าวกล่อง | C:bento
+สตันต์แมนล้มสวย | P:Bandaids
+นางร้ายที่นอกจอใจดีมาก | P:MaskHappy
+คนจัดไฟส่องผิดคน | P:Lamp
+เจ้าของบ้านที่ให้ยืมถ่าย | P:House
+
+= ร้านเสริมสวย | P:HairDryer
+ช่างทำผมเล่าเรื่องสนุก | P:Scissors
+ลูกค้าหลับคาเตียงสระ | P:HandSoap
+คุณป้านั่งอบผมอ่านนิตยสาร | C:hooddryer
+ช่างทำเล็บมือนิ่ง | C:nailpolish
+คนขอเล็มแค่นิดเดียว | C:comb
+เด็กฝึกงานกวาดผม | P:Broom
+คนแวะมาแลกแบงก์ย่อย | P:Money
+คนเลือกสีผมไม่ได้สักที | P:Palette
+เจ้าสาวมาทำผมตั้งแต่ตีห้า | P:SunHorizon
+คนถือรูปดารามาให้ตัดตาม | P:Image
+
+= อู่ซ่อมรถ | P:Garage
+ช่างใหญ่ฟังเสียงก็รู้อาการ | P:Engine
+ลูกมือหาประแจไม่เจอ | P:Wrench
+เจ้าของรถยืนลุ้นบิล | P:Receipt
+คนมาเติมลมอย่างเดียว | P:Tire
+คนส่งอะไหล่ผิดรุ่น | P:Nut
+คนเข็นรถมาเหงื่อท่วม | P:CarProfile
+เถ้าแก่อู่ใจดี | P:Handshake
+คนล้างรถเสร็จแล้วฝนตก | P:CloudRain
+คนแวะมาคุยกับช่างทุกเย็น | P:ChatsCircle
+คนเลี้ยงแมวประจำอู่ | P:Cat
+
+= โรงพยาบาล | P:Hospital
+หมอเวรกับกาแฟแก้วที่สี่ | P:Stethoscope
+พยาบาลคัดกรอง | T:Nurse
+คนก้างปลาติดคอ | T:FishBone
+ญาติหอบของพะรุงพะรัง | P:Basket
+คนขับรถพยาบาล | P:Ambulance
+พี่เข็นเปลเลี้ยวโค้งสวย | T:EmergencyBed
+คนนิ้วติดปากขวด | C:fingerbottle
+เภสัชกรอ่านลายมือหมอออก | P:Pill
+คนเดินหาแผนกไม่เจอ | P:Signpost
+เด็กกลัวเข็ม | P:Syringe
+
+= ฟิตเนส | P:Barbell
+เทรนเนอร์นับไม่ถึงสิบสักที | P:Timer
+คนเซลฟี่หน้ากระจก | P:DeviceMobileCamera
+คนวางผ้าเช็ดตัวจองเครื่อง | P:Towel
+สมาชิกรายปีที่เพิ่งมาวันแรก | P:IdentificationCard
+คนเดินลู่วิ่งดูซีรีส์ | C:treadmill
+ครูสอนซุมบ้า | P:PersonArmsSpread
+คนแวะมาอาบน้ำอย่างเดียว | P:Shower
+คนยกเวตเสียงดังลั่น | P:MegaphoneSimple
+คนนั่งพักนานกว่าเล่น | P:Armchair
+คนถามราคาแล้วขอกลับไปคิดก่อน | P:Calculator
+
+= สนามบิน | P:AirplaneTakeoff
+กัปตันลากกระเป๋าเท่ ๆ | C:pilotcap
+พนักงานเช็กอิน | P:Ticket
+คนรื้อกระเป๋ากลางพื้น | P:Suitcase
+คนมาส่งแล้วไม่ยอมกลับ | P:HandWaving
+คนวิ่งหาเกต | P:SneakerMove
+เจ้าหน้าที่ตรวจกระเป๋า | P:Scan
+คนนอนรอเครื่องดีเลย์ | P:HourglassMedium
+คนหยิบกระเป๋าผิดใบ | P:SuitcaseRolling
+คนซื้อของฝากนาทีสุดท้าย | P:Tote
+ลูกเรือยิ้มได้ทั้งไฟลต์ | P:Smiley
+
+= โรงเรียน | L:School
+ครูเวรหน้าประตู | P:HandPalm
+หัวหน้าห้องจดชื่อคนคุย | P:NotePencil
+เด็กลืมการบ้านไว้ที่บ้าน | P:BookOpen
+แม่ครัวโรงอาหาร | P:CookingPot
+ลุงภารโรงกุญแจร้อยดอก | P:Key
+ครูพละคล้องนกหวีด | P:SoccerBall
+ผู้ปกครองมารอก่อนเลิกเรียน | P:Van
+เด็กวิ่งเข้าห้องหลังออดดัง | P:BellRinging
+ครูห้องสมุดกระซิบเสียงดัง | P:Books
+เด็กแลกขนมใต้โต๊ะ | T:Candy
+
+= ทะเลชายหาด | P:Island
+คนขายมะพร้าวน้ำหอม | C:coconut
+คนทาครีมกันแดดไม่ทั่ว | P:Sun
+คนตกเรือกล้วย | C:banana
+คนขายส้มตำริมหาด | C:mortar
+ไลฟ์การ์ด | P:Lifebuoy
+คู่ฮันนีมูน | P:Heart
+วิศวกรปราสาททราย | P:CastleTurret
+คนเก็บเปลือกหอยเต็มถุง | C:shell
+คนตบวอลเลย์ลงทะเล | P:Volleyball
+คนหลับใต้ร่มจนเย็น | P:Umbrella
+
+= ที่ว่าการอำเภอ | P:Bank
+ปลัดอำเภอ | P:IdentificationBadge
+เจ้าหน้าที่เรียกคิว | P:CallBell
+คนถ่ายรูปบัตรแล้วหลับตา | T:EyeClosed
+คู่รักมาจดทะเบียน | P:Signature
+คนลืมเอาสำเนามา | P:Copy
+พยานที่เพิ่งรู้ว่าต้องเป็นพยาน | P:Fingerprint
+คนรับถ่ายเอกสารหน้าอำเภอ | P:Printer
+คนเข้าผิดห้องทุกครั้ง | P:DoorOpen
+คนมาเปลี่ยนชื่อรอบที่สาม | P:PencilLine
+ผู้ใหญ่บ้านรู้จักทุกคน | P:UsersThree
+
+= งานแต่งงาน | C:rings
+เจ้าบ่าวมือสั่น | T:Tie
+เจ้าสาวหิวข้าว | P:Dress
+คนกั้นประตูเงินประตูทอง | P:Coins
+พิธีกรมุกเยอะ | T:MoodXd
+แขกที่ไม่รู้จักใครเลย | P:SmileyBlank
+ช่างภาพขอยิ้มอีกนิด | T:CameraSpark
+คนซ้อมรับช่อดอกไม้ | C:bouquet
+วงดนตรีรับทุกเพลงที่ขอ | P:MusicNotes
+คนเฝ้ากล่องใส่ซอง | P:Envelope
+ญาติผู้ใหญ่กล่าวอวยพรยาวมาก | P:Scroll
+
+= ออฟฟิศ | P:BuildingOffice
+หัวหน้าเรียกประชุมด่วน | P:Presentation
+คนรอเครื่องชงกาแฟ | C:coffeemaker
+คนรอวันศุกร์ตั้งแต่วันจันทร์ | P:CalendarHeart
+ฝ่ายไอทีที่ทุกโต๊ะเรียกหา | P:Laptop
+พี่แม่บ้านรู้ทุกข่าว | P:SprayBottle
+เด็กฝึกงานวันแรก | P:Plant
+คนส่งอีเมลผิดกลุ่ม | P:PaperPlaneTilt
+คนแอบปรับแอร์ | P:ThermometerCold
+คนกินข้าวเที่ยงตอนสิบเอ็ดโมง | P:ForkKnife
+ฝ่ายบัญชีเดินตามบิล | P:Invoice
+
+= ร้านสะดวกซื้อ | P:Storefront
+พนักงานกะดึก | P:CashRegister
+คนยืนเลือกบะหมี่ถ้วยนานมาก | C:cupnoodle
+คนแวะมาตากแอร์ | P:Snowflake
+คนขนของเติมชั้น | P:Package
+คนรอไส้กรอกอุ่นร้อน | T:Sausage
+คนถามหาห้องน้ำ | P:Toilet
+นักศึกษาปั่นงานหมดแรง | P:Exam
+คนสะสมแต้มแล้วลืมแลก | P:Sticker
+คนอ่านฉลากทุกชิ้น | P:Eyeglasses
+ไรเดอร์ยืนรอออเดอร์ | P:Moped

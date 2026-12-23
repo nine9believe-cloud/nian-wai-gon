@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 240 240" role="img" aria-label="หนามเตย ไดโนเสาร์">
+<defs><clipPath id="dn-h"><path d="M120 58C164 58 188 84 188 114C196 124 198 134 198 142C198 176 164 194 120 194S42 176 42 142C42 134 44 124 52 114C52 84 76 58 120 58Z"></path></clipPath></defs>
+<rect width="240" height="240" fill="#FFB7C8"></rect>
+<path d="M50 240C50 208 82 186 120 186s70 22 70 54Z" fill="#23926D"></path><ellipse cx="120" cy="246" rx="42" ry="42" fill="#FFF1B8"></ellipse><path d="M84 226h72" stroke="#EBCB6A" stroke-width="5"></path>
+<path d="M104 64L120 28L136 64ZM68 80L70 44L102 62ZM172 80L170 44L138 62ZM48 108L36 78L66 80ZM192 108L204 78L174 80Z" fill="#F2742B" stroke="#F2742B" stroke-width="8" stroke-linejoin="round"></path>
+<path d="M120 58C164 58 188 84 188 114C196 124 198 134 198 142C198 176 164 194 120 194S42 176 42 142C42 134 44 124 52 114C52 84 76 58 120 58Z" fill="#37B98B"></path>
+<g clip-path="url(#dn-h)"><path fill="#23926D" fill-rule="evenodd" d="M0 0H240V240H0ZM110 48C154 48 178 74 178 104C186 114 188 124 188 132C188 166 154 184 110 184S32 166 32 132C32 124 34 114 42 104C42 74 66 48 110 48Z"></path>
+<circle cx="120" cy="76" r="8" fill="#23926D"></circle><circle cx="103" cy="86" r="5" fill="#23926D"></circle><circle cx="138" cy="88" r="6" fill="#23926D"></circle></g>
+<circle cx="84" cy="114" r="15" fill="#2B2233"></circle><circle cx="156" cy="114" r="15" fill="#2B2233"></circle>
+<circle cx="89" cy="108" r="5.500" fill="#FFFFFF"></circle><circle cx="161" cy="108" r="5.500" fill="#FFFFFF"></circle><circle cx="79" cy="120" r="3" fill="#FFFFFF"></circle><circle cx="151" cy="120" r="3" fill="#FFFFFF"></circle>
+<path d="M110 136v3M130 136v3" stroke="#14654A" stroke-width="6" stroke-linecap="round"></path>
+<path d="M92 163L99 178L109 168ZM148 163L141 178L131 168Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M76 154Q120 182 164 154" fill="none" stroke="#2B2233" stroke-width="6" stroke-linecap="round"></path>
+<ellipse cx="62" cy="142" rx="11" ry="7" fill="#FFA9A0"></ellipse><ellipse cx="178" cy="142" rx="11" ry="7" fill="#FFA9A0"></ellipse>
+</svg>

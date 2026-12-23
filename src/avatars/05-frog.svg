@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 240 240" role="img" aria-label="บัวบาน กบ">
+<defs><clipPath id="fr-h"><ellipse cx="120" cy="142" rx="84" ry="56"></ellipse></clipPath></defs>
+<rect width="240" height="240" fill="#CDBBF7"></rect>
+<path d="M50 240C50 208 82 188 120 188s70 20 70 52Z" fill="#4C9E3F"></path><ellipse cx="120" cy="242" rx="42" ry="36" fill="#DDF2B0"></ellipse>
+<g stroke="#FFFFFF" stroke-width="2"><path d="M120 92C94 92 84 78 82 62C100 62 114 72 120 92ZM120 92C146 92 156 78 158 62C140 62 126 72 120 92Z" fill="#F06A97"></path><path d="M120 94C102 80 102 60 120 42C138 60 138 80 120 94Z" fill="#FF93B5"></path></g>
+<circle cx="72" cy="96" r="30" fill="#66BE52"></circle><circle cx="168" cy="96" r="30" fill="#4C9E3F"></circle><circle cx="165" cy="94" r="28" fill="#66BE52"></circle>
+<ellipse cx="120" cy="142" rx="84" ry="56" fill="#66BE52"></ellipse>
+<path clip-path="url(#fr-h)" fill="#4C9E3F" fill-rule="evenodd" d="M0 0H240V240H0ZM26 133a84 56 0 1 0 168 0a84 56 0 1 0-168 0Z"></path>
+<circle cx="74" cy="96" r="20" fill="#FFFFFF"></circle><circle cx="166" cy="96" r="20" fill="#FFFFFF"></circle>
+<circle cx="78" cy="98" r="13" fill="#2B2233"></circle><circle cx="162" cy="98" r="13" fill="#2B2233"></circle>
+<circle cx="82" cy="93" r="4.500" fill="#FFFFFF"></circle><circle cx="166" cy="93" r="4.500" fill="#FFFFFF"></circle>
+<path d="M127 167Q142 165 152 159Q160 184 145 187Q129 188 127 167Z" fill="#FF6F87"></path>
+<path d="M72 146Q120 188 168 146" fill="none" stroke="#2B2233" stroke-width="6" stroke-linecap="round"></path>
+<path d="M112 130v2M128 130v2" stroke="#2E6E2A" stroke-width="6" stroke-linecap="round"></path>
+<ellipse cx="58" cy="146" rx="12" ry="8" fill="#FFA9A0"></ellipse><ellipse cx="182" cy="146" rx="12" ry="8" fill="#FFA9A0"></ellipse>
+</svg>

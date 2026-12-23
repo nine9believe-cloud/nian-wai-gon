@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 240 240" role="img" aria-label="ถั่วแดง แพนด้าแดง">
+<defs><clipPath id="rp-h"><ellipse cx="120" cy="128" rx="80" ry="63"></ellipse></clipPath></defs>
+<rect width="240" height="240" fill="#C5E592"></rect>
+<path d="M48 240C48 206 80 186 120 186s72 20 72 54Z" fill="#4B2A30"></path>
+<path d="M76 184Q120 212 164 184L170 200L126 234Q120 238 114 234L70 200Z" fill="#FFC83D"></path>
+<circle cx="102" cy="211" r="4" fill="#FFFFFF"></circle><circle cx="120" cy="220" r="4" fill="#FFFFFF"></circle><circle cx="138" cy="211" r="4" fill="#FFFFFF"></circle>
+<path d="M50 100C36 72 38 46 52 42C70 38 92 52 104 72ZM190 100C204 72 202 46 188 42C170 38 148 52 136 72Z" fill="#FFF4E6"></path>
+<path d="M60 92C52 74 52 60 60 58C70 56 82 64 90 76ZM180 92C188 74 188 60 180 58C170 56 158 64 150 76Z" fill="#4B2A30"></path>
+<ellipse cx="120" cy="128" rx="80" ry="63" fill="#D4582E"></ellipse>
+<g clip-path="url(#rp-h)">
+<path fill="#B94420" fill-rule="evenodd" d="M0 0H240V240H0ZM30 119a80 63 0 1 0 160 0a80 63 0 1 0-160 0Z"></path>
+<path d="M36 128C54 124 72 136 76 152C78 166 70 180 60 184L30 170ZM204 128C186 124 168 136 164 152C162 166 170 180 180 184L210 170Z" fill="#FFF4E6"></path>
+</g>
+<ellipse cx="86" cy="98" rx="15" ry="9" transform="rotate(-18 86 98)" fill="#FFF4E6"></ellipse><ellipse cx="154" cy="98" rx="15" ry="9" transform="rotate(18 154 98)" fill="#FFF4E6"></ellipse>
+<ellipse cx="120" cy="155" rx="33" ry="27" fill="#FFF4E6"></ellipse>
+<path d="M76 128q12-15 24 0M140 128q12-15 24 0" fill="none" stroke="#2B2233" stroke-width="6" stroke-linecap="round"></path>
+<ellipse cx="120" cy="141" rx="10" ry="7" fill="#2B2233"></ellipse>
+<path d="M102 153Q120 160 138 153Q137 175 120 175Q103 175 102 153Z" fill="#2B2233"></path>
+<path d="M109 169Q120 158 131 169Q127 175 120 175T109 169Z" fill="#FF8296"></path>
+</svg>

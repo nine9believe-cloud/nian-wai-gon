@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 240 240" role="img" aria-label="โมจิ กระต่าย">
+<defs><clipPath id="rab-h"><ellipse cx="120" cy="136" rx="72" ry="60"></ellipse></clipPath></defs>
+<rect width="240" height="240" fill="#FF9EAF"></rect>
+<path d="M52 240C52 210 82 190 120 190s68 20 68 50Z" fill="#E6DDF1"></path>
+<g transform="rotate(-8 92 90)"><ellipse cx="92" cy="58" rx="19" ry="48" fill="#FFFFFF"></ellipse><ellipse cx="92" cy="62" rx="9" ry="34" fill="#FFC4CF"></ellipse></g>
+<path d="M130 92C126 44 140 18 162 20C190 24 208 58 204 84C202 98 186 98 182 86C178 74 174 68 168 70C164 74 166 84 168 96Z" fill="#FFFFFF"></path>
+<path d="M162 20C190 24 208 58 204 84C202 98 186 98 182 86C178 70 170 64 160 60C172 50 172 32 162 20Z" fill="#E6DDF1"></path>
+<ellipse cx="120" cy="136" rx="72" ry="60" fill="#FFFFFF"></ellipse>
+<path clip-path="url(#rab-h)" fill="#E6DDF1" fill-rule="evenodd" d="M0 0H240V240H0ZM38 127a72 60 0 1 0 144 0a72 60 0 1 0-144 0Z"></path>
+<ellipse cx="73" cy="149" rx="14" ry="9" fill="#FFB3C1"></ellipse><ellipse cx="167" cy="149" rx="14" ry="9" fill="#FFB3C1"></ellipse>
+<ellipse cx="91" cy="130" rx="9" ry="11" fill="#2B2233"></ellipse><ellipse cx="149" cy="130" rx="9" ry="11" fill="#2B2233"></ellipse>
+<circle cx="94" cy="126" r="3.5" fill="#FFFFFF"></circle><circle cx="152" cy="126" r="3.5" fill="#FFFFFF"></circle>
+<path d="M113 138h14q4 0 1 4l-6 5q-2 2-4 0l-6-5q-3-4 1-4Z" fill="#E2596B"></path>
+<path d="M104 152Q120 158 136 152Q135 174 120 174Q105 174 104 152Z" fill="#2B2233"></path>
+<path d="M112 153Q120 154 128 153V161q0 3-3 3h-10q-3 0-3-3Z" fill="#FFFFFF"></path>
+<path d="M66 188Q120 222 174 188Q184 200 176 210Q120 242 64 210Q56 200 66 188Z" fill="#1F9C96"></path>
+<path d="M88 200l-5 18M112 207l-2 19M137 206l3 19M160 198l7 16" stroke="#8FDCC4" stroke-width="7" stroke-linecap="round"></path>
+</svg>

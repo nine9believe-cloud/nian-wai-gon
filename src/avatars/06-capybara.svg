@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 240 240" role="img" aria-label="ยูซุ คาปิบารา">
+<defs><clipPath id="cp-h"><rect x="54" y="72" width="132" height="126" rx="52"></rect></clipPath></defs>
+<rect width="240" height="240" fill="#FFE48F"></rect>
+<path d="M34 240C34 200 74 180 120 180s86 20 86 60Z" fill="#8F5D38"></path>
+<circle cx="66" cy="86" r="16" fill="#B27C4F"></circle><circle cx="174" cy="86" r="16" fill="#8F5D38"></circle><circle cx="66" cy="87" r="8" fill="#6E4427"></circle><circle cx="174" cy="87" r="8" fill="#6E4427"></circle>
+<rect x="54" y="72" width="132" height="126" rx="52" fill="#B27C4F"></rect>
+<path clip-path="url(#cp-h)" fill="#99663F" fill-rule="evenodd" d="M0 0H240V240H0ZM96 62h28a52 52 0 0 1 52 52v22a52 52 0 0 1-52 52h-28a52 52 0 0 1-52-52v-22a52 52 0 0 1 52-52Z"></path>
+<rect x="78" y="126" width="84" height="64" rx="30" fill="#7C4E2E"></rect>
+<ellipse cx="105" cy="143" rx="5" ry="7" transform="rotate(20 105 143)" fill="#2B2233"></ellipse><ellipse cx="135" cy="143" rx="5" ry="7" transform="rotate(-20 135 143)" fill="#2B2233"></ellipse>
+<path d="M120 154v8M102 164q9 9 18 0q9 9 18 0" fill="none" stroke="#2B2233" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M68 116q12 9 24 0M148 116q12 9 24 0" fill="none" stroke="#2B2233" stroke-width="6" stroke-linecap="round"></path>
+<ellipse cx="68" cy="138" rx="10" ry="7" fill="#EE9478"></ellipse><ellipse cx="172" cy="138" rx="10" ry="7" fill="#EE9478"></ellipse>
+<circle cx="120" cy="54" r="24" fill="#E8730F"></circle><circle cx="117" cy="51" r="21" fill="#FF9530"></circle>
+<path d="M120 34C126 18 142 14 154 20C148 34 134 40 120 34Z" fill="#4C9E3F"></path><path d="M120 34v-6" stroke="#2E6E2A" stroke-width="5" stroke-linecap="round"></path>
+<path d="M0 212Q15 202 30 212T60 212T90 212T120 212T150 212T180 212T210 212T240 212V240H0Z" fill="#6CC5E0"></path>
+<path d="M36 228h26M104 229h34M178 228h22" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path>
+</svg>

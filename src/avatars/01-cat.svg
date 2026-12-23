@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 240 240" role="img" aria-label="ส้มจี๊ด แมวส้ม">
+<defs><clipPath id="cat-h"><ellipse cx="120" cy="126" rx="76" ry="66"></ellipse></clipPath></defs>
+<rect width="240" height="240" fill="#A5DBF2"></rect>
+<path d="M46 240C46 206 78 186 120 186s74 20 74 54Z" fill="#E4812A"></path>
+<ellipse cx="120" cy="240" rx="34" ry="34" fill="#FFF4E6"></ellipse>
+<path d="M76 188Q120 220 164 188" fill="none" stroke="#D93A4A" stroke-width="12" stroke-linecap="round"></path>
+<circle cx="120" cy="212" r="11" fill="#FFD25E"></circle><path d="M110 209h20" stroke="#C98A12" stroke-width="3"></path><circle cx="120" cy="216" r="3" fill="#2B2233"></circle>
+<path d="M60 104L56 44Q56 34 65 39L112 68ZM180 104L184 44Q184 34 175 39L128 68Z" fill="#F79A3E" stroke="#F79A3E" stroke-width="6" stroke-linejoin="round"></path>
+<path d="M69 88L67 56L93 72ZM171 88L173 56L147 72Z" fill="#FFB9B0" stroke="#FFB9B0" stroke-width="5" stroke-linejoin="round"></path>
+<ellipse cx="120" cy="126" rx="76" ry="66" fill="#F79A3E"></ellipse>
+<g clip-path="url(#cat-h)">
+<path fill="#E4812A" fill-rule="evenodd" d="M0 0H240V240H0ZM34 117a76 66 0 1 0 152 0a76 66 0 1 0-152 0Z"></path>
+<path d="M120 54v30M101 56l3 21M139 56l-3 21M38 122h22M42 139h17M202 122h-22M198 139h-17" stroke="#C9601A" stroke-width="8" stroke-linecap="round" fill="none"></path>
+</g>
+<ellipse cx="107" cy="150" rx="18" ry="14" fill="#FFF4E6"></ellipse><ellipse cx="133" cy="150" rx="18" ry="14" fill="#FFF4E6"></ellipse>
+<path d="M113 135h14q4 0 1 4l-6 6q-2 2-4 0l-6-6q-3-4 1-4Z" fill="#E2596B"></path>
+<path d="M120 145v3q-2 9-14 6M120 148q2 9 14 6" fill="none" stroke="#2B2233" stroke-width="4" stroke-linecap="round"></path>
+<ellipse cx="88" cy="123" rx="10" ry="12" fill="#2B2233"></ellipse><ellipse cx="152" cy="123" rx="10" ry="12" fill="#2B2233"></ellipse>
+
+<circle cx="92" cy="118" r="4" fill="#FFFFFF"></circle><circle cx="156" cy="118" r="4" fill="#FFFFFF"></circle><ellipse cx="68" cy="146" rx="11" ry="7" fill="#FF8F7A"></ellipse><ellipse cx="172" cy="146" rx="11" ry="7" fill="#FF8F7A"></ellipse>
+</svg>

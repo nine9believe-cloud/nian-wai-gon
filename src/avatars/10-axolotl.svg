@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 240 240" role="img" aria-label="ชมพู่ แอกโซลอเติล">
+<defs><clipPath id="ax-h"><ellipse cx="120" cy="132" rx="76" ry="58"></ellipse></clipPath></defs>
+<rect width="240" height="240" fill="#8DBBF5"></rect>
+<circle cx="120" cy="38" r="12" fill="none" stroke="#FFFFFF" stroke-width="5"></circle><circle cx="148" cy="56" r="7" fill="none" stroke="#FFFFFF" stroke-width="4"></circle><circle cx="96" cy="56" r="5" fill="#FFFFFF"></circle>
+<path d="M54 240C54 206 84 182 120 182s66 24 66 58Z" fill="#EE7C9F"></path><ellipse cx="120" cy="246" rx="38" ry="44" fill="#FFDCE6"></ellipse>
+<g fill="none" stroke="#D8416F" stroke-linecap="round"><path d="M66 104Q50 88 44 62M52 126Q32 122 18 102M56 152Q38 162 20 158M174 104Q190 88 196 62M188 126Q208 122 222 102M184 152Q202 162 220 158" stroke-width="13"></path>
+<path d="M54 86l-15 0M49 72l-14-4M57 80l8-14M36 118l-12 8M26 110l-13 4M34 114l1-15M42 159l-3 14M30 160l-5 12M36 156l-9-10M186 86l15 0M191 72l14-4M183 80l-8-14M204 118l12 8M214 110l13 4M206 114l-1-15M198 159l3 14M210 160l5 12M204 156l9-10" stroke-width="6"></path></g>
+<ellipse cx="120" cy="132" rx="76" ry="58" fill="#FF9DBB"></ellipse>
+<path clip-path="url(#ax-h)" fill="#EE7C9F" fill-rule="evenodd" d="M0 0H240V240H0ZM34 123a76 58 0 1 0 152 0a76 58 0 1 0-152 0Z"></path>
+<circle cx="78" cy="126" r="10" fill="#2B2233"></circle><circle cx="162" cy="126" r="10" fill="#2B2233"></circle><circle cx="81" cy="122" r="3.500" fill="#FFFFFF"></circle><circle cx="165" cy="122" r="3.500" fill="#FFFFFF"></circle>
+<path d="M96 138Q120 148 144 138Q142 168 120 168T96 138Z" fill="#2B2233"></path><path d="M105 160Q120 146 135 160Q129 168 120 168T105 160Z" fill="#FF6F87"></path>
+<ellipse cx="72" cy="148" rx="13" ry="8" fill="#F2648C"></ellipse><ellipse cx="168" cy="148" rx="13" ry="8" fill="#F2648C"></ellipse>
+<path d="M108 92v2M120 86v2M132 92v2" stroke="#D8416F" stroke-width="7" stroke-linecap="round"></path>
+</svg>

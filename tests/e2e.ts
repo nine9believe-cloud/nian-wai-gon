@@ -115,12 +115,14 @@ const cases: Record<string, () => Promise<void>> = {
     const st = () => r.h.log.filter((x) => x.body.state?.question).at(-1)!.body.state.question;
     const A = r.ps.find((p) => p.id === st().asker)!; const B = r.ps.find((p) => p !== A)!; await shot(A, '12-my-turn'); await shot(B, '13-not-my-turn');
     await A.page.locator('button.person', { hasText: B.name }).click(); await see(B, 'ตาคุณถาม'); ok(await B.page.locator('button.person', { hasText: A.name }).isDisabled(), 'ถามย้อนได้'); await shot(B, '14-blocked');
-    await B.page.locator('.place', { hasText: 'ตลาดน้ำ' }).click(); ok(await B.page.locator('.place.is-crossed').count() === 1 && await A.page.locator('.place.is-crossed').count() === 0, 'ขีดฆ่าไม่เป็นของใครของมัน');
-    await B.page.locator('.screen-body').evaluate((e) => e.scrollTo(0, 9999)); await shot(B, '15-places-crossed');
+    // รายชื่อสถานที่และปุ่มทาย มีเฉพาะเครื่องสายลับ
+    for (const p of vill) ok(await p.page.locator('.place').count() === 0 && await p.page.locator('.actions button').count() === 2 && !(await p.page.locator('body').innerText()).includes('สถานที่'), p.name + ' ไม่ใช่สายลับแต่เห็นสถานที่');
+    ok(await spy.page.locator('.place').count() === 16 && await spy.page.locator('.actions button').count() === 3, 'สายลับไม่เห็นรายชื่อสถานที่หรือปุ่มทาย');
+    await shot(spy, '15a-spy'); await spy.page.locator('.place', { hasText: 'ตลาดน้ำ' }).click(); ok(await spy.page.locator('.place.is-crossed').count() === 1, 'ขีดฆ่าไม่ได้');
+    await spy.page.locator('.screen-body').evaluate((e) => e.scrollTo(0, 9999)); await shot(spy, '15-places-crossed');
     // การดูบทต้องเงียบ ไม่ว่าเป็นใคร
     const quietBefore = (await marks(spy)).length; await look(spy, '.actions .btn-primary', () => shot(spy, '16-peek')); ok((await marks(spy)).length === quietBefore, 'ดูบทแล้วมีเสียง');
-    // คนไม่ใช่สายลับกดทาย
-    const v = vill[1]; const vBefore = (await marks(v)).length; await v.page.locator('.actions button').nth(2).click(); await v.page.locator('dialog .check', { hasText: 'งานวัด' }).click(); await shot(v, '17-guess-sheet'); await btn(v, /ทาย “งานวัด”/).click(); await btn(v, 'ยืนยันคำทาย').click(); await see(v, 'คุณไม่ใช่สายลับ'); ok((await marks(v)).length === vBefore, 'กดทายสถานที่แล้วมีเสียง: ' + (await marks(v)).slice(vBefore)); await shot(v, '18-not-spy');
+    const v = vill[1]; await spy.page.locator('.actions button').nth(2).click(); await spy.page.locator('dialog .check', { hasText: 'งานวัด' }).click(); await shot(spy, '17-guess-sheet'); ok((await marks(spy)).length === quietBefore, 'เปิดหน้าทายแล้วมีเสียง'); await spy.page.locator('dialog[open]').getByRole('button', { name: 'ปิด', exact: true }).click();
     await btn(r.h, 'หยุดเวลา').click(); await see(v, 'หยุดอยู่'); await shot(r.h, '19-paused'); await btn(r.h, 'เล่นต่อ').click(); await see(v, 'เหลือเวลาเนียน');
     await vill[2].page.locator('.actions button').nth(1).click(); await see(vill[3], /อยากโหวตแล้ว ขาดอีก 5/); await shot(vill[3], '20-vote-called');
     await jump(r, 20); await see(v, 'ใกล้หมดเวลาแล้ว'); await sleep(1500); await shot(vill[3], '21-last30'); await jump(r, 1);
@@ -161,7 +163,7 @@ const cases: Record<string, () => Promise<void>> = {
   },
   async 'รีเฟรชกลางรอบ + เน็ตหลุด'() {
     const r = await open(3); const { spy, vill } = await start(r); const pl = place(vill); await memorize(r); const v = vill[0]; const before = { ...v.hand };
-    await v.page.locator('.place', { hasText: 'งานวัด' }).click(); await v.page.reload(); await v.page.locator('.timer').waitFor(); const t = await look(v, '.actions .btn-primary'); ok(t.includes(before.place) && t.includes(before.role), 'รีเฟรชแล้วบทไม่ตรง'); ok(await v.page.locator('.place.is-crossed').count() === 1, 'ขีดฆ่าหาย');
+    await spy.page.locator('.place', { hasText: 'งานวัด' }).click(); await spy.page.reload(); await spy.page.locator('.timer').waitFor(); ok(await spy.page.locator('.place.is-crossed').count() === 1, 'ขีดฆ่าหาย'); await v.page.reload(); await v.page.locator('.timer').waitFor(); const t = await look(v, '.actions .btn-primary'); ok(t.includes(before.place) && t.includes(before.role), 'รีเฟรชแล้วบทไม่ตรง');
     await v.page.goto(URL_); await v.page.locator('.timer').waitFor();
     await v.ctx.setOffline(true); await see(v, 'กำลังเชื่อมต่อใหม่'); await shot(v, '33-offline'); await sleep(12500); await see(spy, /กำลังเชื่อมต่อใหม่|หลุดอยู่/); await shot(spy, '34-friend-offline');
     await v.ctx.setOffline(false); await v.page.locator('.offline').waitFor({ state: 'detached', timeout: 9000 }); await spy.page.getByText(/กำลังเชื่อมต่อใหม่|หลุดอยู่/).waitFor({ state: 'detached', timeout: 9000 }); audit(r, spy, pl); await close(r);

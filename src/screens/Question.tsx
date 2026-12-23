@@ -53,7 +53,7 @@ function GuessSheet({ open, onClose, crossed }: { open: boolean; onClose(): void
       </>
     ) : (
       <>
-        <p className="foot-status">ใช้ได้เฉพาะสายลับ ถูกชนะ ผิดแพ้ทันที</p>
+        <p className="foot-status">ทายได้ครั้งเดียว ถูกชนะ ผิดแพ้ทันที</p>
         <Button quiet disabled={pick === null} onClick={() => setSure(true)}>{name ? `ทาย “${name}”` : 'เลือกสถานที่ก่อน'}</Button>
       </>
     )}>
@@ -74,6 +74,7 @@ export function Question() {
   const [guess, setGuess] = useState(false);
   const [peek, setPeek] = useState(false);
   const q = s.question!;
+  const spy = s.hand!.spy;           // รายชื่อสถานที่และปุ่มทาย มีเฉพาะเครื่องสายลับ
   // สลับแอปหรือล็อกจอ: ปิดการ์ดให้เอง หยิบมือถือขึ้นมาใหม่เพื่อนจะไม่เห็น
   useEffect(() => {
     const hide = () => { if (document.hidden) setPeek(false); };
@@ -99,7 +100,7 @@ export function Question() {
               onClick={() => act('set_vote_call', { p_on: !called })}>
               {called ? 'ถอนเสียง' : count > 0 ? 'เห็นด้วย' : 'เรียกโหวต'}<br /><span className="num">{count}/{q.need}</span>
             </Button>
-            <Button kind="plain" quiet disabled={paused} onClick={() => setGuess(true)}>ทาย<br />สถานที่</Button>
+            {spy && <Button kind="plain" quiet disabled={paused} onClick={() => setGuess(true)}>ทาย<br />สถานที่</Button>}
           </div>
         </>
       }>
@@ -128,7 +129,7 @@ export function Question() {
           </ul>
         </section>
 
-        <section>
+        {spy && <section>
           <h2>สถานที่ทั้งหมด</h2>
           <p className="hint">แตะเพื่อขีดฆ่าที่ที่ไม่น่าใช่ เห็นแค่เครื่องคุณ</p>
           <div className="grid2">
@@ -136,11 +137,11 @@ export function Question() {
               <button key={p.id} type="button" className={`place${crossed.has(p.id) ? ' is-crossed' : ''}`} aria-pressed={crossed.has(p.id)} onClick={() => flip(p.id)}><PlacePic name={p.name} />{p.name}</button>
             ))}
           </div>
-        </section>
+        </section>}
         <Sheet open={peek} onClose={() => setPeek(false)} title="บทลับของคุณ" foot={<Button quiet onClick={() => setPeek(false)}>ปิดการ์ด</Button>}>
           <Slip hand={s.hand!} />
         </Sheet>
-        <GuessSheet open={guess} onClose={() => setGuess(false)} crossed={crossed} />
+        {spy && <GuessSheet open={guess} onClose={() => setGuess(false)} crossed={crossed} />}
       </Screen>
     </>
   );

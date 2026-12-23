@@ -53,6 +53,7 @@ const ITEMS: Item[] = [
   { title: 'รับบทลับ: สายลับ', s: make('card', 24, { ...spy, acked: ['p2', 'p4'] }) },
   { title: 'จำแล้ว รอเพื่อน', s: make('card', 15, { acked: ['p1', 'p2', 'p4', 'p5'] }) },
   { title: 'ถามตอบ ตาคุณถาม', s: make('question', 402, q('p1', [], 'p2')) },
+  { title: 'ถามตอบ สายลับ', s: make('question', 402, { ...spy, ...q('p1') }) },
   { title: 'ถามตอบ 10 คน', s: make('question', 330, { ...q('p1'), players: people(10), question: { asker: 'p1', calls: [], blocked: null, need: 6 } }) },
   { title: 'ถามตอบ มีคนเรียกโหวต', s: make('question', 236, { ...q('p4', ['p2', 'p5']), players: people(6, (i) => ({ online: i !== 0 })) }) },
   { title: '30 วินาทีสุดท้าย', s: make('question', 17, { ...host, ...q('p3') }) },
